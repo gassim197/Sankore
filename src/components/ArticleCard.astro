@@ -13,7 +13,7 @@ const { article } = Astro.props;
 const { title, excerpt, category, publishedAt, illustration, illustrationProps, image } = article.data;
 const minutes   = readingTime(article.body);
 const catLabel  = CATEGORY_LABELS[category] ?? category;
-const href      = `/articles/${article.slug}`;
+const href      = `/articles/${article.id}`;
 ---
 
 <a href={href} class="card" data-category={category}>

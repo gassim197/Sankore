@@ -1,9 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
-import { defineConfig } from 'astro/config';
+import { defineConfig, envField } from 'astro/config';
 import mdx from '@astrojs/mdx';
-import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
-import vercel from '@astrojs/vercel/serverless';
+import vercel from '@astrojs/vercel';
 
 // Dates réelles des articles pour le sitemap : Google n'utilise lastmod que
 // s'il reflète de vraies modifications (pas la date de chaque déploiement).
@@ -28,14 +27,12 @@ for (const file of readdirSync(ARTICLES_DIR)) {
 export default defineConfig({
   site: 'https://www.sankore.africa',
   trailingSlash: 'never',
-  output: 'hybrid',
   adapter: vercel({
     imageService: true,
   }),
 
   integrations: [
     mdx(),
-    tailwind({ applyBaseStyles: false }),
     sitemap({
       changefreq: 'weekly',
       priority: 0.7,
@@ -65,6 +62,17 @@ export default defineConfig({
       },
     }),
   ],
+
+  // Variables serveur lues à l'exécution (formulaires newsletter et contribution)
+  env: {
+    schema: {
+      BREVO_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
+      BREVO_LIST_ID: envField.string({ context: 'server', access: 'secret', optional: true }),
+    },
+  },
+
+  // Conserve la compression HTML d'Astro 4 (Astro 7 passe par défaut au mode 'jsx')
+  compressHTML: true,
 
   // Optimisations build
   build: {

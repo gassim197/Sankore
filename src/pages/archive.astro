@@ -51,7 +51,7 @@ function splitMonthYear(key: string): { month: string; year: string } {
             const catLabel = CATEGORY_LABELS[article.data.category] ?? article.data.category;
             const shortDate = formatShortDate(article.data.publishedAt);
             return (
-              <a href={`/articles/${article.slug}`} class="archive-item">
+              <a href={`/articles/${article.id}`} class="archive-item">
                 <time
                   class="archive-date"
                   datetime={article.data.publishedAt.toISOString()}

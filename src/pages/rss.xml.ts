@@ -20,7 +20,7 @@ export async function GET(context: APIContext) {
       title:       article.data.title,
       pubDate:     article.data.publishedAt,
       description: article.data.excerpt,
-      link:        `/articles/${article.slug}`,
+      link:        `/articles/${article.id}`,
       categories:  [article.data.category],
       author:      article.data.author.name,
       ...(article.data.updatedAt && {

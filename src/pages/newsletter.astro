@@ -13,7 +13,7 @@ const FEATURED_SLUGS = [
 
 const articles = await getCollection('articles', ({ data }) => !data.draft);
 const featuredArticles = FEATURED_SLUGS
-  .map((slug) => articles.find((a) => a.slug === slug))
+  .map((slug) => articles.find((a) => a.id === slug))
   .filter((a): a is NonNullable<typeof a> => Boolean(a));
 ---
 

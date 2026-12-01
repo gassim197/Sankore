@@ -12,8 +12,8 @@
 
 ## Stack technique
 
-- **Framework** : Astro 4.x avec intégration MDX
-- **Styling** : Tailwind CSS + variables CSS custom pour la palette Sankoré
+- **Framework** : Astro 7.x avec intégration MDX (collection `articles` définie dans `src/content.config.ts`, loader `glob`)
+- **Styling** : Tailwind CSS 3 branché via PostCSS (`postcss.config.mjs`) + variables CSS custom pour la palette Sankoré
 - **Contenu** : fichiers `.mdx` dans `src/content/articles/` (pas de CMS au démarrage)
 - **Newsletter** : Brevo (formulaire embarqué via API)
 - **Hébergement** : Vercel (déploiement auto via GitHub)

@@ -1,5 +1,5 @@
 ---
-import { getCollection, type CollectionEntry } from 'astro:content';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
 import type { InferGetStaticPropsType } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ReadingProgress from '../../components/ReadingProgress.astro';
@@ -16,7 +16,7 @@ import { CATEGORY_LABELS } from '../../utils/categories';
 export const getStaticPaths = async () => {
   const articles = await getCollection('articles', ({ data }) => !data.draft);
   return articles.map(entry => ({
-    params: { slug: entry.slug },
+    params: { slug: entry.id },
     props:  { entry },
   }));
 };
@@ -24,7 +24,7 @@ export const getStaticPaths = async () => {
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { entry } = Astro.props;
-const { Content } = await entry.render();
+const { Content } = await render(entry);
 
 const {
   title, dek, excerpt, publishedAt, updatedAt, category,
@@ -36,13 +36,13 @@ const catUrl    = `/categories/${category}`;
 const minutes   = readingTime(entry.body);
 const dateStr   = formatDate(publishedAt);
 const siteUrl   = Astro.site!.origin;
-const pageUrl   = `${siteUrl}/articles/${entry.slug}`;
+const pageUrl   = `${siteUrl}/articles/${entry.id}`;
 
 /* ── Articles liés ─────────────────────────────────────── */
 const allArticles = await getCollection('articles', ({ data }) => !data.draft);
 
 const related: CollectionEntry<'articles'>[] = allArticles
-  .filter(a => a.slug !== entry.slug)
+  .filter(a => a.id !== entry.id)
   .sort((a, b) => {
     const score = (x: CollectionEntry<'articles'>) =>
       x.data.category === category ? 1 : 0;
@@ -55,7 +55,7 @@ const related: CollectionEntry<'articles'>[] = allArticles
 const sorted = allArticles.sort(
   (a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime()
 );
-const idx         = sorted.findIndex(a => a.slug === entry.slug);
+const idx         = sorted.findIndex(a => a.id === entry.id);
 const nextArticle = sorted[idx + 1] as CollectionEntry<'articles'> | undefined;
 
 /* ── JSON-LD Article ───────────────────────────────────── */
@@ -231,7 +231,7 @@ const jsonLd = {
             const rCat     = CATEGORY_LABELS[rel.data.category] ?? rel.data.category;
             const rMinutes = readingTime(rel.body);
             return (
-              <a href={`/articles/${rel.slug}`} class="related-card">
+              <a href={`/articles/${rel.id}`} class="related-card">
                 <div class="related-illus">
                   <Illustration
                     type={rel.data.illustration}

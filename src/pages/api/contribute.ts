@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { BREVO_API_KEY } from 'astro:env/server';
 
 export const prerender = false;
 
@@ -58,7 +59,7 @@ export const POST: APIRoute = async ({ request }) => {
     return respond({ ok: false, error: 'Adresse e-mail invalide.' }, 400);
   }
 
-  const apiKey = import.meta.env.BREVO_API_KEY;
+  const apiKey = BREVO_API_KEY;
   if (!apiKey) {
     console.error('[contribute] BREVO_API_KEY manquant');
     return respond({ ok: false, error: 'Service temporairement indisponible.' }, 503);

@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { BREVO_API_KEY, BREVO_LIST_ID } from 'astro:env/server';
 
 export const prerender = false;
 
@@ -34,8 +35,8 @@ export const POST: APIRoute = async ({ request }) => {
   // pour pouvoir segmenter/déboguer côté Brevo.
   const source = typeof body.source === 'string' ? body.source.trim().slice(0, 60) : '';
 
-  const apiKey    = import.meta.env.BREVO_API_KEY;
-  const listIdRaw = import.meta.env.BREVO_LIST_ID;
+  const apiKey    = BREVO_API_KEY;
+  const listIdRaw = BREVO_LIST_ID;
 
   if (!apiKey || !listIdRaw) {
     console.error('[subscribe] Variables Brevo manquantes');

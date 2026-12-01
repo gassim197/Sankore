@@ -12,7 +12,7 @@ if (!next) return;
 
 const catLabel = CATEGORY_LABELS[next.data.category] ?? next.data.category;
 const minutes  = readingTime(next.body);
-const href     = `/articles/${next.slug}`;
+const href     = `/articles/${next.id}`;
 ---
 
 <div

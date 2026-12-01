@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  eyebrow: string;
+  updated: string;
+}
+
+const { title, description, eyebrow, updated } = Astro.props;
+---
+
+<BaseLayout title={`${title} — Sankoré`} description={description}>
+  <article class="legal">
+    <header class="legal-head">
+      <p class="eyebrow">{eyebrow}</p>
+      <h1>{title}</h1>
+      <p class="legal-updated">Dernière mise à jour : {updated}</p>
+    </header>
+    <div class="legal-body">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .legal {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 72px 32px 96px;
+  }
+
+  .legal-head {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  .legal-head :global(.eyebrow) {
+    margin-bottom: 18px;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 52px;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    margin-bottom: 18px;
+  }
+
+  .legal-updated {
+    font-size: 14px;
+    color: var(--ink-mute);
+  }
+
+  .legal-body :global(h2) {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 30px;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    margin: 48px 0 18px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+  }
+
+  .legal-body :global(h2:first-child) {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .legal-body :global(h3) {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 28px 0 10px;
+  }
+
+  .legal-body :global(p),
+  .legal-body :global(li) {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+
+  .legal-body :global(p) {
+    margin-bottom: 16px;
+  }
+
+  .legal-body :global(ul) {
+    margin: 0 0 18px 22px;
+    list-style: disc;
+  }
+
+  .legal-body :global(li) {
+    margin-bottom: 8px;
+  }
+
+  .legal-body :global(a) {
+    color: var(--terracotta);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 720px) {
+    .legal {
+      padding: 48px 20px 72px;
+    }
+
+    h1 {
+      font-size: 38px;
+    }
+
+    .legal-body :global(h2) {
+      font-size: 25px;
+    }
+
+    .legal-body :global(p),
+    .legal-body :global(li) {
+      font-size: 16px;
+    }
+  }
+</style>
